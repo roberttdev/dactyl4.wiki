@@ -10,5 +10,5 @@ When creating a new environment in the stack (currently Dev, Staging, and Produc
     .quit
 3. If necessary, add S3 ref to  lib/dc/store/aws_s3_store.rb
 4. Add new entry to config/document_cloud.yml and config/database_analytics.yml and config/secrets.yml
-
+5. Update env reference in Nginx conf
 
