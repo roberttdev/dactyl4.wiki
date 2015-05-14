@@ -14,6 +14,6 @@ When creating a new environment in the stack (currently Dev, Staging, and Produc
  `config/database_analytics.yml`
  `config/secrets.yml`
  `config/sunspot.yml`
-5. If `using update_code.sh`, update environment parameters
+5. If using `update_code.sh`, update environment parameters
 6. Update env reference in Nginx conf
 7. Modify DB name to dcloud_(envname)
