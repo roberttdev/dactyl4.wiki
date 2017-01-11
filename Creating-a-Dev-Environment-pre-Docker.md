@@ -85,7 +85,10 @@
 
 6. Prep for developing for a Linux system. File > Settings > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
 
-7. Setup debugger. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Accept defaults (should show server from step 4 as default).
+7. Setup debugger. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
+        - Deployment configuration > Deployment configuration: (server from step 4)
+        - Ruby interpreter path: /home/(username)/.rvm/rubies/ruby-2.1.8/bin/ruby
+        - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
 
 ***(DOCUMENTVIEWER)***
 
