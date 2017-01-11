@@ -33,14 +33,8 @@
 
 7. [OPTIONAL] Install Vim ('sudo apt-get install vim'), the text editor that will be referred to in the following steps.  If you don't, just substitute it for another text editor.
 
-8. Install and configure an FTP server so that you can pull files from the host.  In a command prompt in the VM:
-	- 'sudo apt-get install vsftpd' (install)
-	- 'sudo vim /etc/vsftpd.conf' (open config file)
-	- 'anonymous_enable=YES' (change line)
-	- 'write_enable=YES' (uncomment)
-	- 'local_umask=022' (uncomment)
-	- 'file_open_mode=0777' (add at bottom of file, then save and exit)
-	- 'sudo service vsftpd restart' (restart with new config)
+8. Install and configure an SFTP server so that you can pull files from the host.  In a command prompt in the VM:
+	- 'sudo apt-get install openssh-server' (install)
 
 9. To make the upload go smoothly:
 	- 'sudo usermod -g www-data (username)' (add your user to the www-data group to make the FTP upload (and other stuff later) go smoothly) 
@@ -56,8 +50,9 @@
 
 13. Use your FTP program to connect to the VM's FTP server.  Copy the entire 'documentcloud', 'document-viewer', and 'WebPlotDigitizer' project directories to be under /var/www in the VM.
 	FTP connection info is:
-	Host: Name from Step 6, or the IP address from Step 3
-	Username/Password: username/password from setting up Ubuntu in Step 2relig
+        - Type: SFTP
+	- Host: Name from Step 6, or the IP address from Step 3
+	- Username/Password: username/password from setting up Ubuntu in Step 2
 
 14. Setup DocumentCloud.  In the VM, run the setup script: 'sudo bash /srv/www/documentcloud/config/server/scripts/create_environment.sh development' (WARNING: unstable!  best to run each command manually!)
 
@@ -76,7 +71,7 @@
 3. Open RubyMine, and select 'Create New Project' from the splash screen.  Choose 'New Application' under 'Rails'. Select the documentcloud directory and continue.  It will ask you
 	if you want to create a project from existing files, select 'Yes'.
 
-4. Set up code deploy to VM.  File > Settings > Build, Execution, Deployment > Deployment, click '+', name server and Type 'FTP'. Click OK, then set:
+4. Set up code deploy to VM.  File > Settings > Build, Execution, Deployment > Deployment, click '+', name server and Type 'SFTP'. Click OK, then set:
 	- FTP Host: hostname/IP	from the VM setup
 	- User name/password: username/password for logging into VM (and 'save password')
 	- Root path: /srv/www/documentcloud
@@ -89,6 +84,8 @@
 	- If necessary, click 'Download missing driver files'
 
 6. Prep for developing for a Linux system. File > Settings > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
+
+7. Setup debugger. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Accept defaults (should show server from step 4 as default).
 
 ***(DOCUMENTVIEWER)***
 
