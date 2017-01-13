@@ -87,7 +87,7 @@
 
 7. Setup debugger. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
         - Deployment configuration > Deployment configuration: (server from step 4)
-        - Ruby interpreter path: /home/(username)/.rvm/rubies/ruby-2.1.8/bin/ruby
+        - Ruby interpreter path: /home/(username)/.rvm/rubies/ruby-2.1.8
         - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
 
 ***(DOCUMENTVIEWER)***
