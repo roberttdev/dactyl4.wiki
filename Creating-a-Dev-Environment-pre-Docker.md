@@ -62,7 +62,7 @@
 ***RUBYMINE SETUP***
 
 1. Install Ruby 2.1.8 and Rails 4.2 on your host machine (For Windows, install both with: https://s3.amazonaws.com/railsinstaller/Windows/railsinstaller-3.1.1.exe). 
-	Be sure to select the option to add the executables to your PATH.
+	Be sure to select the option to add the executables to your PATH. (Note:  May be able to skip this in the future, if RM restores the ability to select a remote SDK on project creation).
 
 2. Install RubyMine.
 
@@ -85,10 +85,19 @@
 
 6. Prep for developing for a Linux system. File > Settings > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
 
-7. Setup debugger. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
+7. Point to Ruby on the VM. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
         - Deployment configuration > Deployment configuration: (server from step 4)
-        - Ruby interpreter path: /home/(username)/.rvm/rubies/ruby-2.1.8
+        - Ruby interpreter path: /home/(username)/.rvm/gems/ruby-2.1.8
         - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
+
+8. Create Remote connection (May be unnecessary once RubyMine fixes issue with launching debug server on remote host). Run > Edit Configurations, click '+' and select 'Ruby remote debug'.  Setting should be:
+        - Remote host: hostname/IP from the VM setup
+        - Remote port: 1234
+        - Remote root folder: /srv/www/documentcloud
+        - Local port: 26162
+        - Local root folder: (documentcloud directory on Host)
+
+9. Until Rubymine fixes issue with launching debug server on remote host, launch manually by going to /var/www/documentcloud in the VM and running `bundle exec rdebug-ide --host 0.0.0.0 --port 1234 --dispatcher-port 26162 -- bin/rails s -b 0.0.0.0 -p 3000 -e development`.  Then run RM Debugger on the configuration from step 8 to connect.
 
 ***(DOCUMENTVIEWER)***
 
