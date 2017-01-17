@@ -97,7 +97,7 @@
         - Local port: 26162
         - Local root folder: (documentcloud directory on Host)
 
-9. Until Rubymine fixes issue with launching debug server on remote host, launch manually by going to /var/www/documentcloud in the VM and running `bundle exec rdebug-ide --host 0.0.0.0 --port 1234 --dispatcher-port 26162 -- bin/rails s -b 0.0.0.0 -p 3000 -e development`.  Then run RM Debugger on the configuration from step 8 to connect.
+9. Until Rubymine fixes issue with launching debug server on remote host, launch manually by going to /var/www/documentcloud in the VM and running `bundle exec rdebug-ide --host 0.0.0.0 --port 1234 --dispatcher-port 26162 -- bin/rails s -b 0.0.0.0 -p 3000 -e development`.  Then run RM Debugger on the configuration from step 8 to connect. you can reach the site at `local.documentcloud.org:3000`.
 
 ***(DOCUMENTVIEWER)***
 
