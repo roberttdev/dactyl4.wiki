@@ -124,7 +124,7 @@
 
 If you want to  pull data from another environment, you'll need to clone the DB and copy the document files.  If cloning production, there is a script called `restore_prod_backup.sh` in the base directory that'll do most steps once you've copied a backup to the base directory and renamed it `backup.sql`.  You'll also need to install s3cmd (`sudo apt-get install s3cmd`) and copy the .s3cfg from the user home directory of the prod server to the user home directory of the VM.
 
-Backup: On the machine hosting the DB you want to clone, run `pg_dump dcloud_production > backup.sql`.  Copy the file to your VM's base documentcloud directory.  Then run the commands:
+Backup: On the machine hosting the DB you want to clone, run `pg_dump --username "documentcloud" -F t dcloud_production > backup.sql`.  Copy the file to your VM's base documentcloud directory.  Then run the commands:
 * `sudo service postgres restart` (drop connections)
 * `sudo -u postgres psql -f backup.sql postgres`
 * `sudo -u postgres psql < convert_prod_backup.sql`
