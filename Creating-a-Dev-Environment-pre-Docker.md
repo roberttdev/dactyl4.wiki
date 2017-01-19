@@ -121,14 +121,15 @@
 ---
 
 ***ENVIRONMENT CLONE***
+
 If you want to  pull data from another environment, you'll need to clone the DB and copy the document files.  If cloning production, there is a script called `restore_prod_backup.sh` in the base directory that'll do most steps once you've copied a backup to the base directory and renamed it `backup.sql`.  You'll also need to install s3cmd (`sudo apt-get install s3cmd`) and copy the .s3cfg from the user home directory of the prod server to the user home directory of the VM.
 
-1. Backup: On the machine hosting the DB you want to clone, run `pg_dump dcloud_production > backup.sql`.  Copy the file to your VM's base documentcloud directory.  Then run the commands:
+Backup: On the machine hosting the DB you want to clone, run `pg_dump dcloud_production > backup.sql`.  Copy the file to your VM's base documentcloud directory.  Then run the commands:
 * `sudo service postgres restart` (drop connections)
 * `sudo -u postgres psql -f backup.sql postgres`
 * `sudo -u postgres psql < convert_prod_backup.sql`
 
-2. Document Files: If you're downloading from S3, they're stored in the 'documents' folder.  If you're copying from a non-S3 enviroment, they're in 'public/asset_store'.  They need to be copied to 'public/asset_store' in the Dev VM.
+Document Files: If you're downloading from S3, they're stored in the 'documents' folder.  If you're copying from a non-S3 enviroment, they're in 'public/asset_store'.  They need to be copied to 'public/asset_store' in the Dev VM.
 
 
 	
