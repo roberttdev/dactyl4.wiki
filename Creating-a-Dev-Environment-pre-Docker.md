@@ -126,6 +126,7 @@ If you want to  pull data from another environment, you'll need to clone the DB 
 
 Backup: On the machine hosting the DB you want to clone, run `pg_dump --username "documentcloud" -F t dcloud_production > backup.sql`.  Copy the file to your VM's base documentcloud directory.  Then run the commands:
 * `sudo service postgres restart` (drop connections)
+* `sudo -u postgres dropdb dcloud_development`
 * `sudo -u postgres psql -f backup.sql postgres`
 * `sudo -u postgres psql < convert_prod_backup.sql`
 
