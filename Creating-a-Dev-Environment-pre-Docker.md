@@ -111,12 +111,13 @@
 
 ***(WEBPLOTDIGITIZER)***
 
-[OPTIONAL] Use a PHP-based program instead of RubyMine, since WPD is JavaScript and PHP.  In PHPStorm: Create New Project, 'Web server is on remote host
-	accessible via FTP/SFTP/FTPS', name the project and select WebPlotDigitizer directory, then:
-		- FTP Host: hostname/IP	from the VM setup
-		- Port: 21
-		- User name/password: username/password for logging into VM
-		- Root path: /srv/www/WebPlotDigitizer
+[OPTIONAL] Use a PHP-based program instead of RubyMine, since WPD is JavaScript and PHP.  In PHPStorm: Create New Project, 'Web server is on remote host accessible via FTP/SFTP/FTPS', name the project and select WebPlotDigitizer directory, then:
+    - FTP Host: hostname/IP	from the VM setup
+    - Port: 21
+    - User name/password: username/password for logging into VM
+    - Root path: /srv/www/WebPlotDigitizer.
+
+Be sure to change the line endings for Linux: File > Settings > Editor > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
 
 ---
 
