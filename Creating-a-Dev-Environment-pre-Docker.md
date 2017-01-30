@@ -86,9 +86,10 @@
 6. Prep for developing for a Linux system. File > Settings > Editor > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
 
 7. Point to Ruby on the VM. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
-        - Deployment configuration > Deployment configuration: (server from step 4)
-        - Ruby interpreter path: /home/(username)/.rvm/gems/ruby-2.1.8
-        - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
+    - Deployment configuration > Deployment configuration: (server from step 4)
+    - Click 'Move' for the question about server on application level
+    - Ruby interpreter path: /home/(username)/.rvm/gems/ruby-2.1.8
+    - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
 
 8. Create Remote connection (May be unnecessary once RubyMine fixes issue with launching debug server on remote host). Run > Edit Configurations, click '+' and select 'Ruby remote debug'.  Setting should be:
         - Remote host: hostname/IP from the VM setup
