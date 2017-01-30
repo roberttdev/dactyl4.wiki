@@ -91,14 +91,9 @@
     - Ruby interpreter path: /home/(username)/.rvm/gems/ruby-2.1.8
     - Save, and when gems are done downloading, select 'Remote:' entry and click green check to make default.
 
-8. Create Remote connection (May be unnecessary once RubyMine fixes issue with launching debug server on remote host). Run > Edit Configurations, click '+' and select 'Ruby remote debug'.  Setting should be:
-        - Remote host: hostname/IP from the VM setup
-        - Remote port: 1234
-        - Remote root folder: /srv/www/documentcloud
-        - Local port: 26162
-        - Local root folder: (documentcloud directory on Host)
+8. Setup debug server launching.  Go to Run > Edit Configurations and select Rails > Development: documentcloud.  Change the IP address to the VM's IP address.  If you'd like the browser to automatically open to the software when you launch the debug server, click 'Run browser' and change the IP address in the URL to 'local.documentcloud.org'.
 
-9. Until Rubymine fixes issue with launching debug server on remote host, launch manually by going to /var/www/documentcloud in the VM and running `bundle exec rdebug-ide --host 0.0.0.0 --port 1234 --dispatcher-port 26162 -- bin/rails s -b 0.0.0.0 -p 3000 -e development`.  Then run RM Debugger on the configuration from step 8 to connect. you can reach the site at `local.documentcloud.org:3000`.
+9. When you want to debug, make sure 'Development: documentcloud' is the configuration and click the 'Debug' button.  Connect to 'http://local.documentcloud.org:3000' to access the site.
 
 ***(DOCUMENTVIEWER)***
 
