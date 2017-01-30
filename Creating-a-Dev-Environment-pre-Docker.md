@@ -83,7 +83,7 @@
 	- Password: documentcloudVirtualMachine
 	- If necessary, click 'Download missing driver files'
 
-6. Prep for developing for a Linux system. File > Settings > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
+6. Prep for developing for a Linux system. File > Settings > Editor > Code Style, set 'Line Separators' to 'Linux and Mac OSX (\n)'.
 
 7. Point to Ruby on the VM. File > Settings > Languages & Frameworks > Ruby SDK and Gems.  Click '+' and 'New Remote..'.  Settings should be:
         - Deployment configuration > Deployment configuration: (server from step 4)
