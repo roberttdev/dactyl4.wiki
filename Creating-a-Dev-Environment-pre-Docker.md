@@ -27,9 +27,11 @@
 5. [OPTIONAL] Download the Guest Additions package and mount it with Devices > Insert Guest Machine Disc.  This will make the machine a little easier to use.  Also set 
 	'Devices' > 'Shared Clipboard' to 'Bidirectional'.  Restart the VM afterwards.
 
-6. Add 'local.documentcloud.org' to your hosts file to reference the VM's IP chosen in Step 3.  In Windows, this is under C:\Windows\System32\drivers\etc\hosts, and you will 
+6. Add 'local.documentcloud.org' to your HOST hosts file to reference the VM's IP chosen in Step 3.  In Windows, this is under C:\Windows\System32\drivers\etc\hosts, and you will 
 	need to copy the file to another directory, edit it, and paste it back to get around read-only privileges.  A sample entry, with the default local dev site URL:
 		- '192.168.56.103	local.documentcloud.org'
+
+6b. Add an identical 'local.documentcloud.org' entry to your GUEST VM hosts file (/etc/hosts).  This is crucial for WPD and DACTYL to communicate with each other correctly over HTTP.
 
 7. [OPTIONAL] Install Vim ('sudo apt-get install vim'), the text editor that will be referred to in the following steps.  If you don't, just substitute it for another text editor.
 
