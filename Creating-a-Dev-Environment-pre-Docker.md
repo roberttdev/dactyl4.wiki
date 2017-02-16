@@ -56,9 +56,9 @@
 	- Host: Name from Step 6, or the IP address from Step 3
 	- Username/Password: username/password from setting up Ubuntu in Step 2
 
-14. Setup DocumentCloud.  In the VM, run the setup script: 'sudo bash /srv/www/documentcloud/config/server/scripts/create_environment.sh development' (WARNING: unstable!  best to run each command manually!)
+14. Setup DocumentCloud.  In the VM, run the setup script: 'sudo bash /srv/www/documentcloud/config/server/scripts/create_environment.sh development' (WARNING: unstable!  best to run each command manually! may work if you convert from Windows using dos2unix on script and all subscripts)
 
-15. Setup WebPlotDigitizer.  In the VM, run the setup script: 'sudo bash /srv/www/WebPlotDigitizer/config/create_environment.sh' (WARNING: unstable!  best to run each command manually!)
+15. Setup WebPlotDigitizer.  In the VM, run the setup script: 'sudo bash /srv/www/WebPlotDigitizer/config/create_environment.sh' (WARNING: unstable!  best to run each command manually! may work if you convert from Windows using dos2unix on script and all subscripts).  Try a test run of 'bash -x build.sh' to see if it executes without errors.  If it does not, run `dos2unix` on all build scripts to clean Windows corruption out of them.
 
 <hr>
 ***RUBYMINE SETUP***
